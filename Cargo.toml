@@ -1,9 +1,25 @@
 [package]
-
-name = "tetnus"
-version = "0.1.0"
+name = "tetanus"
+version = "0.2.0"
+edition = "2021"
 authors = ["Avery Wagar <avery@wagar.cc>"]
+description = "Visible, scoped, expiring temporary-access agent for Mycelium onboarding. Revival of the 2018 tetnus proof-of-concept, inverted: consent first, certs not master keys, no stealth."
+license = "MIT OR Apache-2.0"
+
+[features]
+# iroh dial-out transport. Skeleton only in this slice: the module
+# documents the ALPN and the mycelium pair --iroh seam, and returns
+# NotImplemented. No live iroh session is claimed until the rendezvous
+# wiring lands and is receipted on a real Windows box.
+iroh = []
 
 [dependencies]
-socket2 = { version = "0.3.8" }
-tokio = "*"
+ed25519-dalek = "2"
+hex = "0.4"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "1"
+
+[profile.release]
+strip = true
